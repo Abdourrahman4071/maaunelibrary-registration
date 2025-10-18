@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAAUN Digital Library - Login</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: url('maaunbg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      backdrop-filter: blur(2px);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 1rem;
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.644);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .login-header {
+      text-align: center;
+      background: linear-gradient(135deg, #475bb4af, #61398a93);
+      color: #fff;
+      padding: 1.5rem;
+    }
+
+    .login-header img {
+      width: 80px;
+      border-radius: 10%;
+      background: rgb(250, 250, 252);
+      padding: 4px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .login-header h4 {
+      margin-top: 0.8rem;
+      font-weight: 600;
+    }
+
+    .login-body {
+      padding: 2rem;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      padding: 0.75rem;
+    }
+
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(21, 26, 49, 0.25);
+    }
+
+    .btn-login {
+      background: linear-gradient(135deg, #33469b 0%, #442366 100%);
+      border: none;
+      border-radius: 10px;
+      color: #f0ebeb;
+      font-weight: 600;
+      padding: 0.75rem;
+      width: 100%;
+      transition: transform 0.3s;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(38, 53, 122, 0.4);
+    }
+
+    .nav-tabs .nav-link {
+      border: none;
+      color: #333;
+      font-weight: 600;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-tabs .nav-link.active {
+      border-bottom: 3px solid #667eea;
+      color: #667eea;
+    }
+
+    .toggle-password {
+      color: #007bff;
+    }
+
+    .toggle-password:hover {
+      color: #dc3545;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .register-link a {
+      color: #33469b;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-card">
+    <div class="login-header">
+      <img src="maaunlogo.jpg" alt="MAAUN Logo">
+      <h4>MAAUN Digital Library System</h4>
+      <p class="text-light mb-0">Login Portal</p>
+    </div>
+
+    <div class="login-body">
+      <!-- Tabs -->
+      <ul class="nav nav-tabs mb-4" id="loginTabs" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active" id="student-tab" data-bs-toggle="tab" data-bs-target="#student" type="button" role="tab">
+            <i class="bi bi-person"></i> Student
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="lecturer-tab" data-bs-toggle="tab" data-bs-target="#lecturer" type="button" role="tab">
+            <i class="bi bi-person-badge"></i> Lecturer
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin" type="button" role="tab">
+            <i class="bi bi-shield-lock"></i> Admin
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="loginTabsContent">
+        <!-- Student Login -->
+        <div class="tab-pane fade show active" id="student" role="tabpanel">
+          <form onsubmit="handleLogin(event, 'student')">
+            <div class="mb-3">
+              <label class="form-label">Matric Number</label>
+              <input type="text" class="form-control" placeholder="MAAUN/UG/2021/001" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="studentPassword" placeholder="Enter password" required>
+                <button class="btn btn-outline-secondary toggle-password" type="button" onclick="togglePassword('studentPassword', this)">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn-login"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+          </form>
+        </div>
+
+        <!-- Lecturer Login -->
+        <div class="tab-pane fade" id="lecturer" role="tabpanel">
+          <form onsubmit="handleLogin(event, 'lecturer')">
+            <div class="mb-3">
+              <label class="form-label">Staff ID</label>
+              <input type="text" class="form-control" placeholder="Enter Staff ID" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="lecturerPassword" placeholder="Enter password" required>
+                <button class="btn btn-outline-secondary toggle-password" type="button" onclick="togglePassword('lecturerPassword', this)">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn-login"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+          </form>
+        </div>
+
+        <!-- Admin Login -->
+        <div class="tab-pane fade" id="admin" role="tabpanel">
+          <form onsubmit="handleLogin(event, 'admin')">
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input type="text" class="form-control" placeholder="Enter username" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="adminPassword" placeholder="Enter password" required>
+                <button class="btn btn-outline-secondary toggle-password" type="button" onclick="togglePassword('adminPassword', this)">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn-login"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="register-link">
+        <p>Don’t have an account? <a href="register.html"><i class="bi bi-person-plus"></i> Register</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector("i");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.replace("bi-eye", "bi-eye-slash");
+        btn.style.color = "#dc3545"; // red when visible
+      } else {
+        input.type = "password";
+        icon.classList.replace("bi-eye-slash", "bi-eye");
+        btn.style.color = "#007bff"; // blue when hidden
+      }
+    }
+
+    function handleLogin(event, type) {
+      event.preventDefault();
+      alert(type.charAt(0).toUpperCase() + type.slice(1) + " login successful! (Demo mode)");
+    }
+  </script>
+</body>
+</html>
